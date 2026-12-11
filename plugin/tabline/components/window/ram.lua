@@ -7,7 +7,7 @@ return {
   default_opts = {
     throttle = 3,
     icon = wezterm.nerdfonts.cod_server,
-    use_pwsh = false,
+    use_pwsh = true,
   },
   update = function(_, opts)
     local current_time = os.time()
@@ -34,7 +34,12 @@ return {
           '/C',
           'wmic OS get TotalVisibleMemorySize'
         }
-        result = tostring(tonumber(total:match('%d+')) - tonumber(free:match('%d+')))
+        local free_kb = free and free:match('%d+')
+        local total_kb = total and total:match('%d+')
+        if not free_kb or not total_kb then
+          return ''
+        end
+        result = tostring(tonumber(total_kb) - tonumber(free_kb))
       end
     elseif string.match(wezterm.target_triple, 'linux') ~= nil then
       success, result =

@@ -8,7 +8,7 @@ return {
   default_opts = {
     throttle = 3,
     icon = wezterm.nerdfonts.oct_cpu,
-    use_pwsh = false,
+    use_pwsh = true,
   },
   update = function(_, opts)
     local current_time = os.time()
@@ -124,6 +124,9 @@ return {
       end
     end
 
+    if not cpu then
+      return ''
+    end
     cpu = string.format('%.2f%%', cpu)
 
     last_update_time = current_time

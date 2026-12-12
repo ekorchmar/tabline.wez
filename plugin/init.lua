@@ -6,7 +6,7 @@ local is_windows = string.match(wezterm.target_triple, 'windows') ~= nil
 local separator = is_windows and '\\' or '/'
 
 do
-  local encoded_basename = "tabline.wez":gsub("[%:%/%\\%.%%]", {
+  local encoded_basename = string.gsub("tabline.wez", "[%:%/%\\%.%%]", {
     [":"] = "sCs", ["/"] = "sZs", ["\\"] = "sBs", ["."] = "sDs", ["%"] = "sPs",
   })
   for _, plugin in ipairs(wezterm.plugin.list()) do

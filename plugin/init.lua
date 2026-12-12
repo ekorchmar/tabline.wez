@@ -10,7 +10,7 @@ do
     [":"] = "sCs", ["/"] = "sZs", ["\\"] = "sBs", ["."] = "sDs", ["%"] = "sPs",
   })
   for _, plugin in ipairs(wezterm.plugin.list()) do
-    if plugin.component:match("s[BZ]s" .. encoded_basename .. "sZs?$") then
+    if plugin.component:match("s[BZ]s" .. encoded_basename .. "$") then
       package.path = package.path .. ";" .. plugin.plugin_dir .. separator .. "plugin" .. separator .. "?.lua"
       break
     end
